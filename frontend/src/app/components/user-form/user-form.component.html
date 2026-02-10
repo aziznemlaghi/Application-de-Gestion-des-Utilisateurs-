@@ -1,0 +1,75 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-person me-2"></i>{{ isEditMode ? 'Modifier' : 'Nouveau' }} utilisateur</h2>
+        <button class="btn btn-outline-secondary" (click)="cancel()">
+          <i class="bi bi-arrow-left me-1"></i>Retour
+        </button>
+      </div>
+
+      <div *ngIf="errorMessage" class="alert alert-danger">
+        <i class="bi bi-exclamation-triangle me-2"></i>{{ errorMessage }}
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label">Nom <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" formControlName="nom"
+                       [class.is-invalid]="userForm.get('nom')?.invalid && userForm.get('nom')?.touched">
+                <div class="invalid-feedback">Le nom est requis</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Prénom <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" formControlName="prenom"
+                       [class.is-invalid]="userForm.get('prenom')?.invalid && userForm.get('prenom')?.touched">
+                <div class="invalid-feedback">Le prénom est requis</div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label">Email <span class="text-danger">*</span></label>
+                <input type="email" class="form-control" formControlName="email"
+                       [class.is-invalid]="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+                <div class="invalid-feedback">Email invalide</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Login <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" formControlName="login"
+                       [class.is-invalid]="userForm.get('login')?.invalid && userForm.get('login')?.touched">
+                <div class="invalid-feedback">Le login est requis</div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label">Mot de passe {{ isEditMode ? '(laisser vide = inchangé)' : '*' }}</label>
+                <input type="password" class="form-control" formControlName="password"
+                       [class.is-invalid]="userForm.get('password')?.invalid && userForm.get('password')?.touched">
+                <div class="invalid-feedback">Mot de passe requis (min 6 caractères)</div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-check mt-4">
+                  <input type="checkbox" class="form-check-input" formControlName="isActive" id="isActive">
+                  <label class="form-check-label" for="isActive">Actif</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <button type="submit" class="btn btn-primary me-2" [disabled]="userForm.invalid || isLoading">
+                <span *ngIf="!isLoading">{{ isEditMode ? 'Mettre à jour' : 'Créer' }}</span>
+                <span *ngIf="isLoading"><span class="spinner-border spinner-border-sm me-1"></span>Enregistrement...</span>
+              </button>
+              <button type="button" class="btn btn-secondary" (click)="cancel()">Annuler</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

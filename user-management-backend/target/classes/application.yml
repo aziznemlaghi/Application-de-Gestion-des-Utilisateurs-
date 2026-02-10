@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/userdb
+    username: postgres
+    password: aziz
+    driver-class-name: org.postgresql.Driver
+    
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+
+app:
+  jwt:
+    secret: MySuperSecretKeyForJWTTokenGeneration2023ChangeThisInProduction
+    expiration: 86400000
+
+cors:
+  allowed-origins: http://localhost:4200
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.app.projet2: DEBUG
+    org.springframework.security: INFO

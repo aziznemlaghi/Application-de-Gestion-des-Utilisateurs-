@@ -1,0 +1,5 @@
+.login-container { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1rem; }
+.login-card { width: 100%; max-width: 450px; border: none; border-radius: 15px; overflow: hidden; animation: slideUp 0.5s ease-out; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.form-control-lg { padding: 0.75rem 1rem; border: 2px solid #e9ecef; }
+.form-control-lg:focus { border-color: #007bff; box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25); }
